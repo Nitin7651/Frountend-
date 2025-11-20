@@ -1,0 +1,899 @@
+/* --- Import Font Awesome Icons --- */
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css');
+
+/* --- Global Styles --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+   /* background: linear-gradient(135deg, #00ff4c, #00f2ff); /* Lighter Tailwind-like green/cyan */
+    background-image: url(https://i.pinimg.com/736x/ac/e5/18/ace5183167f79819d98e77856582af48.jpg);
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-color: #f9fafb; /* fallback */
+    color: #1f2937; /* Darker Gray */
+    line-height: 1.6;
+    min-height: 100vh;
+    padding-bottom: 3rem;
+}
+
+/* --- Header --- */
+.app-header {
+    background: linear-gradient(90deg, rgba(164, 255, 107, 0.8), rgba(7, 101, 0, 0.8)); /* Teal gradient with transparency */
+    color: white;
+    padding: 1rem 1.5rem;
+    font-size: 1.4rem;
+    font-weight: 600;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.app-header i {
+    margin-right: 0.75rem;
+    font-size: 1.3rem;
+}
+
+/* --- Main Layout --- */
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 0 1rem;
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: transparent;
+}
+
+/* --- Cards --- */
+.card {
+    background: linear-gradient(90deg, rgba(233, 255, 219, 0.566), rgba(63, 111, 43, 0.573));
+    border-radius: 0.75rem; /* Slightly larger radius */
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    padding: 1.5rem 1.75rem; /* Adjusted padding */
+   /* border: 1px solid #15ff00; /* Lighter border */
+    display: flex;
+    flex-direction: column;
+}
+
+.form-card {
+    width: 100%;
+    margin: 0 auto;
+}
+
+h2 {
+    font-size: 1.25rem; /* Slightly smaller */
+    font-weight: 600; /* Semibold */
+    margin-bottom: 1.25rem;
+    color: #0f766e; /* Dark Teal */
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+h2 i { color: #14b8a6; } /* Lighter Teal icon */
+
+/* --- Form Elements --- */
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 500; /* Medium */
+    margin-bottom: 0.5rem;
+    color: #374151; /* Medium Gray */
+    font-size: 0.9rem;
+}
+
+/* Styling for Inputs and Textareas */ 
+input[type="text"],
+input[type="tel"],
+input[type="search"],
+textarea {
+    width: 100%;
+    padding: 0.65rem 0.9rem; /* Adjusted padding */
+    border: 1px solid #d1d5db; /* Gray border */
+    border-radius: 0.5rem; /* Tailwind-like radius */
+    font-family: inherit;
+    font-size: 0.95rem;
+    background-color: #e6ffd8; /* Very light gray */
+    color: #1f2937;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+input::placeholder,
+textarea::placeholder {
+    color: #9ca3af; /* Lighter placeholder */
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #0d9488; /* Teal focus border */
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.2); /* Teal focus ring */
+}
+
+textarea {
+    min-height: 100px; /* Reduced min-height */
+    resize: vertical;
+}
+
+/* --- Contact List Specific --- */
+.contact-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Allow controls to wrap on small screens */
+    gap: 0.75rem; /* Gap between label and controls */
+    margin-bottom: 0.75rem; /* Space below header */
+}
+/* Ensure label within header doesn't have bottom margin */
+.contact-header label {
+    margin-bottom: 0;
+}
+.contact-controls {
+    display: flex;
+    gap: 0.5rem; /* Gap between buttons/input */
+    align-items: center;
+}
+.contact-filter {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.85rem;
+    max-width: 180px; /* Limit filter width */
+}
+.btn-small { /* Smaller buttons for controls */
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+    gap: 0.3rem;
+    font-weight: 500;
+}
+.btn-small i {
+    font-size: 0.8em;
+}
+
+.contact-list {
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid #dbffc7;
+  border-radius: 0.5rem;
+  padding: 0.5rem; /* Padding inside the list */
+  background-color: #dfffc7;
+  margin-bottom: 1rem; /* Added margin below list */
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0.25rem;
+  border-bottom: 1px solid #d3ffc3;
+}
+.contact-item:last-child {
+    border-bottom: none;
+}
+
+.contact-item input[type="checkbox"] {
+  margin-right: 0.75rem;
+  cursor: pointer;
+  transform: scale(1.0); /* Standard size */
+  accent-color: #0d9488; /* Teal checkbox */
+}
+
+.contact-item label {
+  margin-bottom: 0;
+  font-weight: 400; /* Normal weight */
+  cursor: pointer;
+  flex-grow: 1;
+  color: #1f2937;
+  font-size: 0.9rem;
+  display: flex; /* Align name and number */
+  justify-content: space-between;
+  align-items: center;
+}
+.contact-number { /* Style the number part */
+    font-size: 0.8rem;
+    color: #6b7280; /* Medium gray */
+    margin-left: 0.5rem;
+}
+
+.no-contacts-msg {
+    padding: 1rem;
+    text-align: center;
+    color: #6b7280;
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
+/* --- Manual Add Section --- */
+.manual-add-box {
+    border: 1px dashed #a5f3fc; /* Cyan dashed border */
+    background-color: #ccffcd; /* Very light cyan */
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin-top: 0.75rem; /* Space below contact list controls */
+    margin-bottom: 1.25rem; /* Space below manual add box */
+}
+.manual-add-box .form-group {
+    margin-bottom: 0.75rem; /* Less margin inside box */
+}
+.manual-add-box .form-group:last-of-type {
+    margin-bottom: 1rem; /* More margin before button */
+}
+.manual-input { /* Style inputs within manual add */
+    font-size: 0.9rem;
+    padding: 0.5rem 0.8rem;
+}
+.add-btn { /* Style the add button */
+    width: auto; /* Don't make add button full width */
+    margin-left: auto; /* Push to the right */
+    display: block; /* Needed for margin-left auto */
+}
+.manual-error { /* Style error message in manual add */
+    color: #dc2626; /* Red */
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-top: 0.5rem;
+    text-align: right;
+}
+
+/* --- Buttons --- */
+.button-group {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    align-items: center;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.2rem; /* Adjusted padding */
+    border-radius: 0.5rem;
+    font-size: 0.95rem; /* Slightly smaller */
+    font-weight: 500; /* Medium */
+    cursor: pointer;
+    border: 1px solid transparent; /* Base border */
+    transition: all 0.2s ease;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.btn i {
+    font-size: 1em; /* Icon size matches text */
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.btn-primary {
+    background-color: #0d9488; /* Teal */
+    color: #e0ffda;
+    border-color: #0d9488;
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: #0f766e; /* Darker Teal */
+    border-color: #0f766e;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+.btn-danger-outline {
+    background: transparent;
+    color: #dc2626; /* Red */
+    border: 1px solid #ef4444; /* Lighter Red border */
+    padding: calc(0.7rem - 1px) calc(1.2rem - 1px); /* Adjust padding for border */
+}
+
+.btn-danger-outline:hover:not(:disabled) {
+    background: #fef2f2; /* Very light red */
+    border-color: #dc2626; /* Darker Red border */
+    color: #b91c1c; /* Darkest Red text */
+}
+
+.btn-secondary {
+    background-color: #e5e7eb; /* Light grey */
+    color: #374151; /* Medium grey text */
+    border: 1px solid #d1d5db; /* Medium grey border */
+    padding: 0.6rem 1rem; /* Slightly smaller secondary */
+    font-size: 0.9rem;
+}
+.btn-secondary:hover:not(:disabled) {
+    background-color: #d1d5db; /* Darker grey */
+}
+
+/* view-history button row */
+.history-toggle-row {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.5rem; /* Reduced margin */
+    margin-bottom: 0.5rem;
+}
+
+.view-history-btn { /* Uses btn and btn-secondary now */
+    border-radius: 9999px; /* Pill shape */
+    font-weight: 500;
+}
+
+/* --- Status message --- */
+.status-message {
+    margin-top: 1rem; /* Consistent margin */
+    padding: 0.75rem 1rem;
+    border-radius: 0.375rem; /* Tailwind md radius */
+    font-weight: 500;
+    border-left: 4px solid transparent;
+    font-size: 0.9rem;
+}
+
+.status-message.status-success {
+    color: #065f46; /* Darker Green */
+    background-color: #d1fae5; /* Lighter Green */
+    border-left-color: #10b981; /* Medium Green */
+}
+
+.status-message.status-error {
+    color: #991b1b; /* Darker Red */
+    background-color: #fee2e2; /* Lighter Red */
+    border-left-color: #ef4444; /* Medium Red */
+}
+
+
+/* --- History Card (collapsible) --- */
+.history-card {
+    width: 100%;
+    margin: 0 auto;
+    overflow: hidden;
+    transition: max-height 350ms ease-out, opacity 300ms ease-out, padding 350ms ease-out, margin-top 350ms ease-out, visibility 0s linear 350ms;
+    box-sizing: border-box;
+}
+
+.history-card.collapsed {
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-top: 0 !important;
+    opacity: 0;
+    border: none;
+    box-shadow: none;
+    visibility: hidden;
+    /* Adjust transition for hiding */
+    transition: max-height 350ms ease-out, opacity 300ms ease-out, padding 350ms ease-out, margin-top 350ms ease-out, visibility 0s linear 0s;
+}
+
+.history-card.expanded {
+    max-height: 70vh; /* Use viewport height */
+    padding: 1.5rem 1.75rem;
+    margin-top: 0;
+    opacity: 1;
+    visibility: visible;
+    /* Adjust transition for showing */
+     transition: max-height 350ms ease-out, opacity 300ms ease-out 50ms, padding 350ms ease-out, margin-top 350ms ease-out, visibility 0s linear 0s;
+}
+
+/* header inside history */
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+.history-header h2 {
+    margin-bottom: 0;
+}
+
+/* scrollable table wrapper */
+.table-wrapper {
+    max-height: 50vh; /* Adjust max height based on card height */
+    overflow-y: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    background: #dfffcc;
+}
+
+/* table styles */
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.history-table th, .history-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #e2ffcb;
+    text-align: left;
+    vertical-align: middle;
+    font-size: 0.875rem;
+}
+
+.history-table th {
+    font-weight: 500; /* Medium */
+    color: #4b5563; /* Medium Gray */
+    background: #deffda;
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    white-space: nowrap;
+}
+.history-table td {
+    color: #374151;
+}
+
+/* Alternate row striping */
+.history-table tbody tr:nth-child(even) td { /* Changed to even for slightly different look */
+    background-color: #f9fafb;
+}
+
+.no-history {
+    padding: 1.5rem;
+    text-align: center;
+    color: #6b7280;
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
+/* Status badges inside table */
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.6rem; /* Adjusted padding */
+    border-radius: 9999px; /* Pill shape */
+    font-weight: 500;
+    font-size: 0.75rem; /* Smaller */
+    text-transform: capitalize;
+    border: 1px solid transparent;
+    white-space: nowrap;
+}
+
+.status-badge.status-success {
+    background-color: #dcfce7; /* Light Green bg */
+    color: #166534; /* Dark Green text */
+    border-color: #86efac; /* Lighter Green border */
+}
+.status-badge.status-deleted {
+    background-color: #e5e7eb; /* Light Gray bg */
+    color: #4b5563; /* Medium Gray text */
+    border-color: #d1d5db; /* Gray border */
+}
+.status-badge.status-fail { /* Consolidated fail styles */
+    background-color: #fee2e2; /* Light Red bg */
+    color: #991b1b; /* Dark Red text */
+    border-color: #fca5a5; /* Lighter Red border */
+}
+/* Fallback style if class doesn't match */
+.status-badge {
+     background-color: #f3f4f6; /* Default light gray */
+     color: #4b5563;
+     border-color: #e5e7eb;
+}
+/* --- Add these styles to your App.css --- */
+
+/* ... (Keep all your existing styles for .app-header, .card, h2, .form-group, etc.) ... */
+
+/* --- Contact List Controls --- */
+.contact-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Allow controls to wrap */
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+.contact-header label {
+    margin-bottom: 0; /* Remove default margin */
+}
+.contact-controls {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+.contact-filter {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.85rem;
+    max-width: 180px;
+    border: 1px solid #d1d5db; /* Ensure inputs have consistent style */
+    border-radius: 0.5rem;
+    background-color: #f9fafb;
+}
+
+/* Re-usable small button */
+.btn-small {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+    gap: 0.3rem;
+    font-weight: 500;
+}
+.btn-small i {
+    font-size: 0.8em;
+}
+
+
+/* --- Manual Add Section --- */
+.manual-add-box {
+    border: 1px dashed #a5f3fc; /* Cyan dashed border */
+    background-color: #f0fdfa; /* Very light cyan */
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin-top: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+.manual-add-box .form-group {
+    margin-bottom: 0.75rem;
+}
+.manual-add-box .form-group:last-of-type {
+    margin-bottom: 1rem;
+}
+.manual-input { /* Style inputs within manual add */
+    font-size: 0.9rem;
+    padding: 0.5rem 0.8rem;
+}
+.add-btn { /* Style the add button */
+    width: auto;
+    margin-left: auto;
+    display: block;
+}
+.manual-error { /* Style error message in manual add */
+    color: #dc2626; /* Red */
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-top: 0.5rem;
+    text-align: right;
+}
+
+/* --- File Upload Section --- */
+.upload-box {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+.upload-box .btn {
+    flex-shrink: 0; /* Prevent upload button from shrinking */
+}
+/* Hide default file input */
+.file-input {
+    width: 0.1px;
+    height: 0.1px;
+    opacity: 0;
+    overflow: hidden;
+    position: absolute;
+    z-index: -1;
+}
+/* Style the label to look like a button */
+.file-label {
+    flex-grow: 1; /* Allow label to take available space */
+    text-align: left;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis; /* Add '...' if filename is too long */
+    display: inline-flex; /* Align icon */
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    cursor: pointer; /* Show pointer on label */
+}
+/* Feedback message for upload */
+.upload-status {
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-top: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.375rem;
+    border-left: 4px solid transparent;
+}
+.upload-status.status-success { /* Use status-success styling */
+    color: #065f46;
+    background-color: #d1fae5;
+    border-left-color: #10b981;
+}
+.upload-status.status-error { /* Use status-error styling */
+    color: #991b1b;
+    background-color: #fee2e2;
+    border-left-color: #ef4444;
+}
+
+
+/* ... (Keep all your other existing styles: .contact-list, .btn, .history-card, .table-wrapper, .status-badge, etc.) ... */
+/* ... (Ensure the @media queries are at the end) ... */
+/* --- Add these styles to your App.css --- */
+
+/* ... (Keep all existing styles) ... */
+
+/* New base class for icon-only buttons */
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: #6b7280; /* Medium gray */
+    cursor: pointer;
+    padding: 0.3rem;
+    border-radius: 50%;
+    width: 28px;  /* Set fixed size */
+    height: 28px; /* Set fixed size */
+    flex-shrink: 0; /* Don't shrink */
+    transition: background-color 0.2s, color 0.2s;
+}
+.btn-icon i {
+    font-size: 1rem; /* Adjust icon size */
+    line-height: 1; /* Center icon */
+}
+.btn-icon:hover:not(:disabled) {
+    background-color: #fef2f2; /* Light red bg */
+    color: #dc2626; /* Red */
+}
+.btn-icon:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Adjust contact item for new button */
+.contact-item {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0.25rem;
+  border-bottom: 1px solid #e5e7eb;
+  gap: 0.5rem; /* Add gap between elements */
+}
+.contact-item:last-child {
+    border-bottom: none;
+}
+.contact-item input[type="checkbox"] {
+  margin-right: 0.25rem; /* Reduce margin */
+  flex-shrink: 0; /* Prevent checkbox shrinking */
+}
+.contact-item label {
+  flex-grow: 1; /* Let the label grow */
+  /* Remove justify-content: space-between */
+  justify-content: flex-start; /* Just align start */
+  display: block; /* Change to block for better wrapping/overflow */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap; /* Prevent name from wrapping */
+  margin-bottom: 0; /* Override default label margin */
+  cursor: pointer;
+}
+.contact-item label .contact-number {
+    color: #6b7280;
+    margin-left: 0.3rem;
+    font-size: 0.8rem;
+}
+
+.contact-remove-btn {
+    margin-left: auto; /* Push remove button to the far right */    
+}
+/* --- Add these styles to your App.css --- */
+
+/* New base class for icon-only buttons */
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: #6b7280; /* Medium gray */
+    cursor: pointer;
+    padding: 0.3rem;
+    border-radius: 50%;
+    width: 28px;  /* Set fixed size */
+    height: 28px; /* Set fixed size */
+    flex-shrink: 0; /* Don't shrink */
+    transition: background-color 0.2s, color 0.2s;
+}
+.btn-icon i {
+    font-size: 1rem; /* Adjust icon size */
+    line-height: 1; /* Center icon */
+}
+.btn-icon:hover:not(:disabled) {
+    background-color: #fef2f2; /* Light red bg */
+    color: #dc2626; /* Red */
+}
+.btn-icon:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Adjust contact item for new button */
+.contact-item {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0.25rem;
+  border-bottom: 1px solid #e5e7eb;
+  gap: 0.5rem; /* Add gap between elements */
+}
+.contact-item:last-child {
+    border-bottom: none;
+}
+.contact-item input[type="checkbox"] {
+  margin-right: 0.25rem; /* Reduce margin */
+  flex-shrink: 0; /* Prevent checkbox shrinking */
+}
+.contact-item label {
+  flex-grow: 1; /* Let the label grow */
+  /* Remove justify-content: space-between */
+  justify-content: flex-start; /* Just align start */
+  display: block; /* Change to block for better wrapping/overflow */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap; /* Prevent name from wrapping */
+  margin-bottom: 0; /* Override default label margin */
+  cursor: pointer;
+}
+.contact-item label .contact-number {
+    color: #6b7280;
+    margin-left: 0.3rem;
+    font-size: 0.8rem;
+}
+
+.contact-remove-btn {
+    margin-left: auto; /* Push remove button to the far right */
+
+}
+/* --- Add these styles to your App.css --- */
+
+/* ... (Keep all existing styles) ... */
+
+/* --- Styles for Message/Image Input --- */
+.image-preview-box {
+    position: relative;
+    width: 150px; /* Max-width for preview */
+    height: 150px;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    margin-bottom: 0.75rem;
+    border: 1px solid #d1d5db;
+}
+.image-preview-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.image-remove-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+}
+.image-remove-btn:hover {
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+}
+
+.message-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: flex-end; /* Align textarea and button */
+    gap: 0.5rem;
+}
+.message-input-wrapper textarea {
+    flex-grow: 1; /* Textarea takes up most space */
+    margin-bottom: 0; /* Remove margin from .form-group */
+    padding-right: 45px; /* Add padding to avoid text going under button */
+}
+.attach-image-btn {
+    position: absolute; /* Position button inside textarea */
+    bottom: 8px; /* Adjust vertical position */
+    right: 8px;  /* Adjust horizontal position */
+    color: #4b5563; /* Match icon color */
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}
+.attach-image-btn:hover {
+    color: #0d9488; /* Teal hover */
+    background-color: #f0fdfa; /* Light bg on hover */
+}
+
+/* --- Add these styles to App.css --- */
+
+/* ... (Keep all your existing styles) ... */
+
+
+/* --- Landing Page Styles --- */
+.landing-card {
+    max-width: 900px;
+    margin: 2rem auto; /* Center the card */
+    padding: 2rem 2.5rem;
+    text-align: center;
+}
+
+.landing-card h2 {
+    justify-content: center; /* Center h2 content */
+    font-size: 1.5rem;
+}
+
+.landing-subtitle {
+    font-size: 1rem;
+    color: #4b5563;
+    margin-bottom: 2rem;
+}
+
+.landing-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* 1 column on mobile */
+    gap: 1.5rem;
+}
+
+.landing-btn {
+    /* Use btn styles, but make them larger */
+    padding: 1.5rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column; /* Stack icon, text, and subtext */
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    line-height: 1.4;
+}
+
+.landing-btn i {
+    font-size: 2rem; /* Large icon */
+    margin-bottom: 0.5rem;
+}
+
+.landing-btn small {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: #4b5563; /* Medium gray */
+}
+
+/* On primary button, make subtext lighter */
+.btn-primary.landing-btn small {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* On desktop, show 3 columns */
+@media (min-width: 768px) {
+    .landing-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+/* responsive tweaks */
+@media (max-width: 900px) {
+    .container { max-width: 100%; }
+    /* .history-card.expanded { max-height: 60vh; }  Adjust if needed */
+}
+
+@media (max-width: 600px) {
+    body { margin: 0; padding-bottom: 1rem; }
+    .app-header { padding: 0.8rem 1rem; font-size: 1.2rem; margin-bottom: 1rem;}
+    .container { padding: 0 0.75rem; gap: 1rem; }
+    .card { padding: 1rem; border-radius: 0.5rem;}
+    h2 { font-size: 1.1rem; margin-bottom: 1rem; }
+    textarea { min-height: 80px; }
+    .contact-list { max-height: 180px; }
+    .contact-header { flex-direction: column; align-items: stretch; }
+    .contact-controls { justify-content: space-between;}
+    .contact-filter { max-width: none; flex-grow: 1;}
+    .manual-add-box { padding: 0.75rem; } /* Reduce padding */
+    .button-group { flex-direction: column; width: 100%; gap: 0.5rem; }
+    .btn { width: 100%; font-size: 0.95rem; padding: 0.75rem 1rem;}
+    .history-toggle-row { margin-top: 0.5rem; margin-bottom: 0.5rem; }
+    .view-history-btn { width: 100%; justify-content: center; }
+    .history-card.expanded { max-height: 50vh; }
+    .history-card { padding: 1rem; }
+    .history-header { flex-direction: row; align-items: center; }
+    .history-header h2 { margin-bottom: 0; font-size: 1.1rem;}
+    .table-wrapper { max-height: 40vh; } /* Adjust height */
+    .history-table th, .history-table td { padding: 0.6rem 0.5rem; font-size: 0.8rem;}
+    /* Example: Hide Message column on small screens */
+    .history-table th:nth-child(4), .history-table td:nth-child(4) { display: none; }
+}
+
